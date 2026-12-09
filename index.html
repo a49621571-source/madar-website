@@ -160,5 +160,17 @@ footer {
   <p>مساحة للفكر والمعرفة والإبداع</p>
 </footer>
 
+<script>
+document.getElementById("searchInput").addEventListener("input", function() {
+    let search = this.value.toLowerCase().trim();
+
+    document.querySelectorAll(".cards .card").forEach(function(card) {
+        let content = card.innerText.toLowerCase();
+
+        card.style.display = content.includes(search) ? "" : "none";
+    });
+});
+</script>
+
 </body>
 </html>
