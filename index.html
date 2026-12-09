@@ -169,15 +169,31 @@ footer {
 </footer>
 
 <script>
-document.getElementById("searchInput").addEventListener("input", function() {
-    let search = this.value.toLowerCase().trim();
+
+
+<script>
+const searchInput = document.getElementById("searchInput");
+const categoryFilter = document.getElementById("categoryFilter");
+
+function filterCards() {
+    const search = searchInput.value.toLowerCase().trim();
+    const category = categoryFilter.value;
 
     document.querySelectorAll(".cards .card").forEach(function(card) {
-        let content = card.innerText.toLowerCase();
+        const content = card.innerText.toLowerCase();
 
-        card.style.display = content.includes(search) ? "" : "none";
+        const matchesSearch = content.includes(search);
+        const matchesCategory =
+            category === "all" ||
+            card.dataset.category === category;
+
+        card.style.display =
+            matchesSearch && matchesCategory ? "" : "none";
     });
-});
+}
+
+searchInput.addEventListener("input", filterCards);
+categoryFilter.addEventListener("change", filterCards);
 </script>
 
 </body>
