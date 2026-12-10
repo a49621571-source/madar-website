@@ -373,5 +373,56 @@ function madarLogout() {
 madarShow();
 </script>
 
+<!-- محرك البحث MADAR -->
+<section id="madar-search" dir="rtl" style="max-width:650px;margin:30px auto;padding:25px;background:#f4f7fc;border-radius:18px;text-align:center;font-family:Arial">
+  <h2 style="color:#24344d">🔍 محرك البحث MADAR</h2>
+  <p>ابحث عما تريد داخل مدار</p>
+
+  <input id="madar-search-input" type="search"
+    placeholder="اكتب كلمة البحث هنا..."
+    style="width:90%;padding:14px;border:1px solid #ccc;border-radius:10px;font-size:16px">
+
+  <button onclick="madarSearch()"
+    style="background:#24344d;color:white;padding:13px 25px;border:0;border-radius:9px;margin:12px;cursor:pointer">
+    بحث
+  </button>
+
+  <div id="madar-search-results" style="text-align:right;margin-top:15px"></div>
+</section>
+
+<script>
+function madarSearch() {
+  const query = document.getElementById("madar-search-input").value.trim();
+  const results = document.getElementById("madar-search-results");
+
+  if (!query) {
+    results.textContent = "اكتب كلمة للبحث أولاً.";
+    return;
+  }
+
+  const words = [
+    "مدار",
+    "MADAR",
+    "منصة مدار",
+    "أهلاً بك في مدار"
+  ];
+
+  const matches = words.filter(word =>
+    word.toLowerCase().includes(query.toLowerCase())
+  );
+
+  if (matches.length) {
+    results.innerHTML = "<h3>نتائج البحث:</h3>" +
+      matches.map(word => "<p>📌 " + word + "</p>").join("");
+  } else {
+    results.textContent = "لا توجد نتائج مطابقة حالياً.";
+  }
+}
+
+document.getElementById("madar-search-input").addEventListener("keydown", function(event) {
+  if (event.key === "Enter") madarSearch();
+});
+</script>
+
 </body>
 </html>
