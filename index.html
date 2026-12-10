@@ -424,5 +424,44 @@ document.getElementById("madar-search-input").addEventListener("keydown", functi
 });
 </script>
 
+<!-- نظام إشعارات MADAR -->
+<section id="madar-notifications" dir="rtl"
+style="max-width:650px;margin:30px auto;padding:25px;background:#f4f7fc;border-radius:18px;text-align:center;font-family:Arial">
+
+  <h2 style="color:#24344d">🔔 إشعارات MADAR</h2>
+  <p>تابع آخر التنبيهات والتحديثات في مدار</p>
+
+  <div id="madar-notification-list" style="text-align:right">
+    <div style="background:white;padding:16px;margin:10px 0;border-radius:12px">
+      <strong>🎉 مرحباً بك في MADAR</strong>
+      <p>نحن سعداء بانضمامك إلى منصتنا.</p>
+    </div>
+
+    <div style="background:white;padding:16px;margin:10px 0;border-radius:12px">
+      <strong>🔍 محرك البحث متاح</strong>
+      <p>يمكنك الآن البحث عن محتوى مدار بسهولة.</p>
+    </div>
+  </div>
+
+  <button onclick="madarMarkRead()"
+  style="background:#24344d;color:white;padding:13px 22px;border:0;border-radius:9px;margin-top:15px">
+    تحديد الكل كمقروء
+  </button>
+
+  <p id="madar-notification-status"></p>
+</section>
+
+<script>
+function madarMarkRead() {
+  const list = document.getElementById("madar-notification-list");
+  list.querySelectorAll("div").forEach(item => {
+    item.style.opacity = "0.55";
+  });
+
+  document.getElementById("madar-notification-status").textContent =
+    "✅ تم تحديد جميع الإشعارات كمقروءة";
+}
+</script>
+
 </body>
 </html>
