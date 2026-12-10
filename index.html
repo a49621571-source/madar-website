@@ -307,5 +307,71 @@ searchInput.addEventListener("input", filterCards);
 categoryFilter.addEventListener("change", filterCards);
 </script>
 
+<!-- نظام حسابات مستخدمي MADAR -->
+<section id="madar-account" dir="rtl" style="max-width:500px;margin:30px auto;padding:25px;background:#f4f7fc;border-radius:18px;text-align:center;font-family:Arial">
+  <h2 style="color:#24344d">👤 حسابي في MADAR</h2>
+  <p>أنشئ ملفك الشخصي للانضمام إلى مدار</p>
+
+  <div id="madar-register">
+    <input id="madar-name" placeholder="الاسم الكامل"
+      style="width:90%;padding:13px;margin:8px;border:1px solid #ccc;border-radius:9px">
+
+    <input id="madar-email" type="email" placeholder="البريد الإلكتروني"
+      style="width:90%;padding:13px;margin:8px;border:1px solid #ccc;border-radius:9px">
+
+    <button onclick="madarCreate()"
+      style="background:#24344d;color:white;padding:13px 25px;border:0;border-radius:9px;margin:12px">
+      إنشاء حساب
+    </button>
+  </div>
+
+  <div id="madar-profile" hidden>
+    <h3 id="madar-welcome"></h3>
+    <p id="madar-user-email"></p>
+    <button onclick="madarLogout()"
+      style="background:#c0392b;color:white;padding:12px 25px;border:0;border-radius:9px">
+      تسجيل الخروج
+    </button>
+  </div>
+
+  <p id="madar-message"></p>
+</section>
+
+<script>
+function madarCreate() {
+  const name = document.getElementById("madar-name").value.trim();
+  const email = document.getElementById("madar-email").value.trim();
+
+  if (!name || !email || !email.includes("@")) {
+    document.getElementById("madar-message").textContent =
+      "يرجى إدخال الاسم والبريد الإلكتروني الصحيح.";
+    return;
+  }
+
+  localStorage.setItem("madarUser", JSON.stringify({name, email}));
+  madarShow();
+}
+
+function madarShow() {
+  const user = JSON.parse(localStorage.getItem("madarUser") || "null");
+
+  document.getElementById("madar-register").hidden = !!user;
+  document.getElementById("madar-profile").hidden = !user;
+
+  if (user) {
+    document.getElementById("madar-welcome").textContent =
+      "مرحباً بك يا " + user.name;
+    document.getElementById("madar-user-email").textContent = user.email;
+  }
+}
+
+function madarLogout() {
+  localStorage.removeItem("madarUser");
+  madarShow();
+}
+
+madarShow();
+</script>
+
 </body>
 </html>
