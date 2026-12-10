@@ -463,5 +463,61 @@ function madarMarkRead() {
 }
 </script>
 
+<!-- قسم التواصل MADAR -->
+<section id="madar-chat" dir="rtl"
+style="max-width:650px;margin:30px auto;padding:25px;background:#f4f7fc;border-radius:18px;text-align:center;font-family:Arial">
+
+  <h2 style="color:#24344d">💬 تواصل مع مجتمع MADAR</h2>
+  <p>شارك أفكارك ورسائلك مع مجتمع مدار</p>
+
+  <div id="madar-chat-messages"
+  style="background:white;min-height:160px;padding:15px;border-radius:12px;text-align:right;margin:15px 0">
+    <p style="color:#777">👋 مرحباً بك في مساحة التواصل MADAR</p>
+  </div>
+
+  <input id="madar-chat-name" placeholder="اسمك"
+  style="width:90%;padding:13px;margin:8px;border:1px solid #ccc;border-radius:9px">
+
+  <textarea id="madar-chat-text" placeholder="اكتب رسالتك هنا..."
+  style="width:90%;height:90px;padding:13px;margin:8px;border:1px solid #ccc;border-radius:9px;font-family:Arial"></textarea>
+
+  <button onclick="madarSendMessage()"
+  style="background:#24344d;color:white;padding:14px 30px;border:0;border-radius:9px;margin:10px">
+    إرسال الرسالة ✉️
+  </button>
+
+  <p id="madar-chat-status"></p>
+</section>
+
+<script>
+function madarSendMessage() {
+  const name = document.getElementById("madar-chat-name").value.trim();
+  const message = document.getElementById("madar-chat-text").value.trim();
+  const area = document.getElementById("madar-chat-messages");
+  const status = document.getElementById("madar-chat-status");
+
+  if (!name || !message) {
+    status.textContent = "يرجى كتابة اسمك ورسالتك.";
+    return;
+  }
+
+  const item = document.createElement("div");
+  item.style.cssText =
+    "background:#eef3fc;padding:12px;margin:10px 0;border-radius:10px";
+
+  const author = document.createElement("strong");
+  author.textContent = "👤 " + name;
+
+  const content = document.createElement("p");
+  content.textContent = message;
+
+  item.append(author, content);
+  area.appendChild(item);
+
+  document.getElementById("madar-chat-text").value = "";
+  status.textContent = "✅ ظهرت رسالتك بنجاح.";
+}
+</script>
+
 </body>
 </html>
