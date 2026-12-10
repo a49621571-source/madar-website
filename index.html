@@ -1,14 +1,18 @@
 
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="مدار MADAR مساحة للفكر والمعرفة والثقافة والإبداع.">
 <title>مدار | MADAR</title>
+
 <style>
 * {
   box-sizing: border-box;
 }
+
 body {
   margin: 0;
   font-family: Arial, sans-serif;
@@ -16,87 +20,173 @@ body {
   color: #24344d;
   line-height: 1.8;
 }
+
 header {
   background: linear-gradient(135deg, #123b70, #2676c9);
   color: white;
   text-align: center;
-  padding: 45px 15px;
+  padding: 35px 15px;
 }
+
+header img {
+  width: 130px;
+  max-width: 60%;
+  height: auto;
+}
+
 header h1 {
-  font-size: 42px;
-  margin: 0;
+  font-size: 38px;
+  margin: 5px 0;
 }
+
 header p {
   font-size: 19px;
   margin: 5px 0;
 }
+
 nav {
   background: white;
   text-align: center;
   padding: 15px;
   box-shadow: 0 2px 8px #ddd;
 }
+
 nav a {
+  display: inline-block;
   color: #1761a8;
   text-decoration: none;
-  margin: 0 13px;
+  margin: 5px 13px;
   font-weight: bold;
 }
+
+nav a:hover {
+  color: #123b70;
+}
+
 .hero {
   text-align: center;
-  padding: 65px 20px;
+  padding: 55px 20px;
 }
+
 .hero h2 {
   color: #155da5;
   font-size: 30px;
 }
+
 .hero p {
   font-size: 18px;
 }
+
 section {
   max-width: 1000px;
   margin: 25px auto;
   padding: 25px;
 }
+
 h2 {
   color: #155da5;
 }
+
+.search-box,
+.category-filter {
+  margin: 15px 0;
+}
+
+.search-box input,
+.category-filter select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #cbd8e8;
+  border-radius: 8px;
+  font-size: 16px;
+  font-family: Arial, sans-serif;
+  background: white;
+}
+
 .cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 18px;
 }
+
 .card {
   background: white;
   padding: 22px;
   border-radius: 12px;
   box-shadow: 0 3px 12px #dce4ef;
 }
+
 .card h3 {
   color: #155da5;
 }
+
 .card a {
   color: #176ac0;
   font-weight: bold;
   text-decoration: none;
 }
+
+.card a:hover {
+  text-decoration: underline;
+}
+
+.no-results {
+  display: none;
+  text-align: center;
+  color: #777;
+  padding: 20px;
+}
+
 .about {
   background: #e7f0fb;
   border-radius: 12px;
   text-align: center;
 }
+
+.about a {
+  color: #176ac0;
+  font-weight: bold;
+  text-decoration: none;
+}
+
 footer {
-  background: #123b70;
+  background: #071b3a;
   color: white;
   text-align: center;
-  padding: 20px;
+  padding: 25px 15px;
   margin-top: 35px;
+}
+
+footer img {
+  width: 130px;
+  max-width: 60%;
+  height: auto;
+}
+
+@media (max-width: 600px) {
+  header h1 {
+    font-size: 30px;
+  }
+
+  .hero h2 {
+    font-size: 24px;
+  }
+
+  section {
+    padding: 18px;
+  }
+
+  nav a {
+    margin: 5px 8px;
+  }
 }
 </style>
 </head>
+
 <body>
 
 <header>
+  <img src="logo.png" alt="شعار مدار MADAR">
   <h1>مدار | MADAR</h1>
   <p>مساحة للفكر والمعرفة والإبداع</p>
 </header>
@@ -115,20 +205,24 @@ footer {
 
 <section>
   <h2>أحدث مقالات مدار</h2>
-  
-<div class="search-box">
-<input type="text" id="searchInput" placeholder="ابحث عن مقال...">
-</div>
 
-<div class="category-filter">
-<select id="categoryFilter">
-<option value="all">جميع التصنيفات</option>
-<option value="knowledge">المعرفة</option>
-<option value="culture">الثقافة</option>
-<option value="creativity">الإبداع</option>
-<option value="technology">التكنولوجيا والذكاء الاصطناعي</option>
-</select>
-</div>
+  <div class="search-box">
+    <input
+      type="text"
+      id="searchInput"
+      placeholder="ابحث عن مقال..."
+      aria-label="البحث عن مقال">
+  </div>
+
+  <div class="category-filter">
+    <select id="categoryFilter" aria-label="اختر تصنيف المقال">
+      <option value="all">جميع التصنيفات</option>
+      <option value="knowledge">المعرفة</option>
+      <option value="culture">الثقافة</option>
+      <option value="creativity">الإبداع</option>
+      <option value="technology">التكنولوجيا والذكاء الاصطناعي</option>
+    </select>
+  </div>
 
   <div class="cards">
 
@@ -148,13 +242,19 @@ footer {
       <h3>الإبداع وصناعة المستقبل</h3>
       <p>الإبداع قوة تصنع التغيير وتفتح أبواب المستقبل.</p>
       <a href="articles.html">اقرأ المقال ←</a>
+    </div>
+
     <div class="card" data-category="technology">
-<h3>هل الذكاء الاصطناعي يساعد الإنسان على تشكيل العالم؟</h3>
-<p>كيف تمنح التكنولوجيا الإنسان أدوات جديدة للإبداع وصناعة المستقبل.</p>
-<a href="articles.html#article4">اقرأ المقال ←</a>
-</div>
+      <h3>هل الذكاء الاصطناعي يساعد الإنسان على تشكيل العالم؟</h3>
+      <p>كيف تمنح التكنولوجيا الإنسان أدوات جديدة للإبداع وصناعة المستقبل.</p>
+      <a href="articles.html#article4">اقرأ المقال ←</a>
+    </div>
 
   </div>
+
+  <p class="no-results" id="noResults">
+    لا توجد مقالات تطابق بحثك.
+  </p>
 </section>
 
 <section class="about">
@@ -164,53 +264,48 @@ footer {
 </section>
 
 <footer>
-  <p>© 2026 مدار MADAR - جميع الحقوق محفوظة</p>
+  <img src="logo.png" alt="MADAR">
+  <p>مدار MADAR</p>
+  <p>مقالات • معرفة • إلهام</p>
   <p>مساحة للفكر والمعرفة والإبداع</p>
+  <p>© 2026 مدار MADAR - جميع الحقوق محفوظة</p>
 </footer>
-
-
 
 <script>
 const searchInput = document.getElementById("searchInput");
 const categoryFilter = document.getElementById("categoryFilter");
+const cards = document.querySelectorAll(".cards .card");
+const noResults = document.getElementById("noResults");
 
 function filterCards() {
-    const search = searchInput.value.toLowerCase().trim();
-    const category = categoryFilter.value;
+  const search = searchInput.value.toLowerCase().trim();
+  const category = categoryFilter.value;
+  let visibleCount = 0;
 
-    document.querySelectorAll(".cards .card").forEach(function(card) {
-        const content = card.innerText.toLowerCase();
+  cards.forEach(function(card) {
+    const content = card.innerText.toLowerCase();
 
-        const matchesSearch = content.includes(search);
-        const matchesCategory =
-            category === "all" ||
-            card.dataset.category === category;
+    const matchesSearch = content.includes(search);
+    const matchesCategory =
+      category === "all" ||
+      card.dataset.category === category;
 
-        card.style.display =
-            matchesSearch && matchesCategory ? "" : "none";
-    });
+    const visible = matchesSearch && matchesCategory;
+
+    card.style.display = visible ? "" : "none";
+
+    if (visible) {
+      visibleCount++;
+    }
+  });
+
+  noResults.style.display =
+    visibleCount === 0 ? "block" : "none";
 }
 
 searchInput.addEventListener("input", filterCards);
 categoryFilter.addEventListener("change", filterCards);
 </script>
-<footer style="text-align:center; padding:20px; background:#071b3a; color:white;">
-  <img src="logo.png" alt="MADAR"
-  style="width:130px; max-width:60%; height:auto;">
-  <p>مدار MADAR</p>
-  <p>مقالات • معرفة • إلهام</p>
-  <p>جميع الحقوق محفوظة © MADAR</p>
-</footer>
-<footer style="text-align:center; padding:20px; background:#071b3a; color:white;">
-  <img src="logo.png" alt="MADAR"
-  style="width:130px; max-width:60%; height:auto;">
-  <p>مدار MADAR</p>
-  <p>مقالات • معرفة • إلهام</p>
-</footer>
 
 </body>
-  <header style="text-align:center; padding:20px; background:#071b3a;">
-  <img src="logo.png" alt="MADAR مدار"
-  style="width:260px; max-width:90%; height:auto;">
-</header>
 </html>
