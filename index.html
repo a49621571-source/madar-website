@@ -519,5 +519,17 @@ function madarSendMessage() {
 }
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+const MADAR_SUPABASE_URL =
+  'https://csygmglrbrppzgiqjozb.supabase.co';
+
+const MADAR_SUPABASE_KEY =
+  'sb_publishable_L1rhtvE-w3LlwJgyGeU8-Q_s_PhHYzE';
+
+const madarSupabase = window.supabase.createClient(
+  MADAR_SUPABASE_URL,
+  MADAR_SUPABASE_KEY
+);
+</script>
 </body>
 </html>
