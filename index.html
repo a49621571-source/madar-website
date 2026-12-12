@@ -337,8 +337,71 @@ categoryFilter.addEventListener("change", filterCards);
   <p id="madar-message"></p>
 </section>
 
-<script>
-function madarCreate() {
+async function madarCreate() {
+  const name = document.getElementById("madar-name").value.trim();
+  const email = document.getElementById("madar-email").value.trim();
+  const password = document.getElementById("madar-password").value;
+  const message = document.getElementById("madar-message");
+
+  if (!name || !email || !email.includes("@") || !password) {
+    message.textContent = "يرجى إدخال الاسم والبريد الإلكتروني وكلمة المرور.";
+    return;
+  }
+
+  if (password.length < 6) {
+    message.textContent = "كلمة المرور يجب أن تكون 6 أحرف على الأقل.";
+    return;
+  }
+
+  message.textContent = "جارٍ إنشاء حسابك...";
+
+  const { data, error } = await madarSupabase.auth.signUp({
+    email: email,
+    password: password,
+    options: {
+      data: { full_name: name },
+      emailRedirectTo: "https://a49621571-source.github.io/madar-website/"
+    }
+  });
+
+  if (error) {
+    message.textContent = "تعذر إنشاء الحساب: " + error.message;
+    return;
+  }
+
+  message.textContent = data.session
+    ? "تم إنشاء حسابك بنجاح! 🎉"
+    : "تم تسجيل طلبك. تحقق من بريدك الإلكتروني لتأكيد الحساب. 📩";
+}
+
+async function madarShow() {
+  const { data } = await madarSupabase.auth.getSession();
+  const user = data.session?.user;
+
+  document.getElementById("madar-register").hidden = !!user;
+  document.getElementById("madar-profile").hidden = !user;
+
+  if (user) {
+    document.getElementById("madar-welcome").textContent =
+      "مرحباً بك يا " + (user.user_metadata.full_name || "");
+    document.getElementById("madar-user-email").textContent = user.email;
+  }
+}
+
+async function madarLogout() {
+  const { error } = await madarSupabase.auth.signOut();
+
+  if (error) {
+    document.getElementById("madar-message").textContent = error.message;
+    return;
+  }
+
+  madarShow();
+}
+
+document.addEventListener("DOMContentLoaded", madarShow);
+
+
   const name = document.getElementById("madar-name").value.trim();
   const email = document.getElementById("madar-email").value.trim();
 
