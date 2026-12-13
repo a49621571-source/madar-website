@@ -402,17 +402,7 @@ async function madarLogout() {
 document.addEventListener("DOMContentLoaded", madarShow);
 
 </script>
-  const name = document.getElementById("madar-name").value.trim();
-  const email = document.getElementById("madar-email").value.trim();
-
-  if (!name || !email || !email.includes("@")) {
-    document.getElementById("madar-message").textContent =
-      "يرجى إدخال الاسم والبريد الإلكتروني الصحيح.";
-    return;
-  }
-
-  localStorage.setItem("madarUser", JSON.stringify({name, email}));
-  madarShow();
+  
 }
 
 function madarShow() {
