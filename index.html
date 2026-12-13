@@ -312,18 +312,30 @@ categoryFilter.addEventListener("change", filterCards);
   <h2 style="color:#24344d">👤 حسابي في MADAR</h2>
   <p>أنشئ ملفك الشخصي للانضمام إلى مدار</p>
 
-  <div id="madar-register">
-    <input id="madar-name" placeholder="الاسم الكامل"
-      style="width:90%;padding:13px;margin:8px;border:1px solid #ccc;border-radius:9px">
+<div id="madar-register">
+  <input id="madar-name" placeholder="الاسم الكامل"
+    style="width:90%;padding:13px;margin:8px;border:1px solid #ccc;border-radius:9px">
 
-    <input id="madar-email" type="email" placeholder="البريد الإلكتروني"
-      style="width:90%;padding:13px;margin:8px;border:1px solid #ccc;border-radius:9px">
-<input id="madar-password" type="password" placeholder="كلمة المرور" style="width:90%;padding:13px;margin:8px;border:1px solid #ccc;border-radius:9px">
-    <button onclick="madarCreate()"
-      style="background:#24344d;color:white;padding:13px 25px;border:0;border-radius:9px;margin:12px">
-      إنشاء حساب
+  <input id="madar-email" type="email" placeholder="البريد الإلكتروني"
+    style="width:90%;padding:13px;margin:8px;border:1px solid #ccc;border-radius:9px">
+
+  <input id="madar-password" type="password" placeholder="كلمة المرور"
+    style="width:90%;padding:13px;margin:8px;border:1px solid #ccc;border-radius:9px">
+
+  <button id="madar-main-button" onclick="madarCreate()"
+    style="background:#24344d;color:white;padding:13px 25px;border:0;border-radius:9px;margin:12px">
+    إنشاء حساب
+  </button>
+
+  <p>
+    <button onclick="madarToggleMode()"
+      style="background:#2676c9;color:white;padding:11px 20px;border:0;border-radius:9px">
+      دخول الأعضاء
     </button>
-  </div>
+  </p>
+</div>
+
+  
 
   <div id="madar-profile" hidden>
     <h3 id="madar-welcome"></h3>
