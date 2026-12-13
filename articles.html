@@ -360,5 +360,28 @@ margin-top: 40px;
 <p>مساحة للفكر والمعرفة والإبداع</p>
 </footer>
 
+<script>
+const searchInput = document.getElementById("articleSearch");
+const searchMessage = document.getElementById("searchMessage");
+const articles = document.querySelectorAll("main article");
+
+searchInput.addEventListener("input", function () {
+  const query = this.value.trim().toLowerCase();
+  let found = 0;
+
+  articles.forEach(function (article) {
+    const content = article.innerText.toLowerCase();
+    const matches = content.includes(query);
+
+    article.style.display = matches ? "" : "none";
+
+    if (matches) found++;
+  });
+
+  searchMessage.style.display =
+    found === 0 ? "block" : "none";
+});
+</script>
+
 </body>
 </html>
