@@ -114,31 +114,30 @@ margin-top: 40px;
 <h2>مكتبة مقالات مدار</h2>
 
 <div style="max-width:800px;margin:20px auto;padding:0 10px;">
+  
+<div style="max-width:800px;margin:20px auto;padding:0 10px;">
+
   <input
     type="search"
     id="articleSearch"
-    
-<button
-  type="button"
-  onclick="
-    const search = document.getElementById('articleSearch');
-    search.value = '';
-    search.dispatchEvent(new Event('input'));
-  "
-  style="margin:12px 0;padding:12px 22px;background:#1761a8;color:white;border:0;border-radius:8px;font-size:16px;cursor:pointer;"
->
-  عرض كل المقالات
-</button>
-
     placeholder="ابحث في مقالات مدار..."
     aria-label="البحث في المقالات"
     style="width:100%;padding:14px;border:1px solid #cbd8e8;border-radius:8px;font-size:17px;"
   >
-  <p id="searchMessage" style="display:none;color:#777;">
-    لا توجد مقالات تطابق بحثك.
-  </p>
-</div>
 
+  <button
+    type="button"
+    onclick="
+      const search = document.getElementById('articleSearch');
+      search.value = '';
+      search.dispatchEvent(new Event('input'));
+    "
+    style="margin:12px 0;padding:12px 22px;background:#1761a8;color:white;border:0;border-radius:8px;font-size:16px;cursor:pointer;"
+  >
+    عرض كل المقالات
+  </button>
+
+</div>
 <article id="article1">
 <h2>قوة المعرفة في بناء الإنسان</h2>
 <p class="date">مقال ثقافي | مدار MADAR</p>
