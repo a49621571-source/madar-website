@@ -117,6 +117,19 @@ margin-top: 40px;
   <input
     type="search"
     id="articleSearch"
+    
+<button
+  type="button"
+  onclick="
+    const search = document.getElementById('articleSearch');
+    search.value = '';
+    search.dispatchEvent(new Event('input'));
+  "
+  style="margin:12px 0;padding:12px 22px;background:#1761a8;color:white;border:0;border-radius:8px;font-size:16px;cursor:pointer;"
+>
+  عرض كل المقالات
+</button>
+
     placeholder="ابحث في مقالات مدار..."
     aria-label="البحث في المقالات"
     style="width:100%;padding:14px;border:1px solid #cbd8e8;border-radius:8px;font-size:17px;"
