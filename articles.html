@@ -376,9 +376,10 @@ margin-top: 40px;
 const searchInput = document.getElementById("articleSearch");
 const searchMessage = document.getElementById("searchMessage");
 const articles = document.querySelectorAll("main article");
+const articleCount = document.getElementById("articleCount");
 
-searchInput.addEventListener("input", function () {
-  const query = this.value.trim().toLowerCase();
+function updateArticles() {
+  const query = searchInput.value.trim().toLowerCase();
   let found = 0;
 
   articles.forEach(function (article) {
@@ -390,9 +391,15 @@ searchInput.addEventListener("input", function () {
     if (matches) found++;
   });
 
+  articleCount.textContent = "عدد المقالات: " + found;
+
   searchMessage.style.display =
     found === 0 ? "block" : "none";
-});
+}
+
+searchInput.addEventListener("input", updateArticles);
+
+updateArticles();
 </script>
 
 </body>
