@@ -349,6 +349,50 @@ categoryFilter.addEventListener("change", filterCards);
   <p id="madar-message"></p>
 </section>
 <script>
+  
+let madarLoginMode = false;
+
+function madarToggleMode() {
+  madarLoginMode = !madarLoginMode;
+
+  const nameInput = document.getElementById("madar-name");
+  const mainButton = document.getElementById("madar-main-button");
+  const toggleButton = document.querySelector("#madar-register p button");
+  const message = document.getElementById("madar-message");
+
+  nameInput.hidden = madarLoginMode;
+  mainButton.textContent = madarLoginMode ? "دخول الأعضاء" : "إنشاء حساب";
+  mainButton.onclick = madarLoginMode ? madarLogin : madarCreate;
+  toggleButton.textContent = madarLoginMode ? "إنشاء حساب جديد" : "دخول الأعضاء";
+  message.textContent = "";
+}
+
+async function madarLogin() {
+  const email = document.getElementById("madar-email").value.trim();
+  const password = document.getElementById("madar-password").value;
+  const message = document.getElementById("madar-message");
+
+  if (!email || !email.includes("@") || !password) {
+    message.textContent = "يرجى إدخال البريد الإلكتروني وكلمة المرور.";
+    return;
+  }
+
+  message.textContent = "جارٍ تسجيل الدخول...";
+
+  const { error } = await madarSupabase.auth.signInWithPassword({
+    email: email,
+    password: password
+  });
+
+  if (error) {
+    message.textContent = "تعذر تسجيل الدخول: " + error.message;
+    return;
+  }
+
+  message.textContent = "تم تسجيل الدخول بنجاح! 🎉";
+  await madarShow();
+}
+
 async function madarCreate() {
   const name = document.getElementById("madar-name").value.trim();
   const email = document.getElementById("madar-email").value.trim();
