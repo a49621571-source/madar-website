@@ -401,29 +401,7 @@ async function madarLogout() {
 
 document.addEventListener("DOMContentLoaded", madarShow);
 
-</script>
-  
-}
 
-function madarShow() {
-  const user = JSON.parse(localStorage.getItem("madarUser") || "null");
-
-  document.getElementById("madar-register").hidden = !!user;
-  document.getElementById("madar-profile").hidden = !user;
-
-  if (user) {
-    document.getElementById("madar-welcome").textContent =
-      "مرحباً بك يا " + user.name;
-    document.getElementById("madar-user-email").textContent = user.email;
-  }
-}
-
-function madarLogout() {
-  localStorage.removeItem("madarUser");
-  madarShow();
-}
-
-madarShow();
 </script>
 
 <!-- محرك البحث MADAR -->
