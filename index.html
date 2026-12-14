@@ -467,6 +467,7 @@ document.addEventListener("DOMContentLoaded", madarShow);
 
 
 
+
 <!-- محرك البحث MADAR -->
 <section id="madar-search" dir="rtl" style="max-width:650px;margin:30px auto;padding:25px;background:#f4f7fc;border-radius:18px;text-align:center;font-family:Arial">
 
@@ -491,8 +492,7 @@ const madarSearchButton = document.getElementById("madar-search-button");
 const madarSearchResults = document.getElementById("madar-search-results");
 
 function madarNormalize(text) {
-  return text
-    .toLowerCase()
+  return text.toLowerCase()
     .replace(/[أإآ]/g, "ا")
     .replace(/ى/g, "ي")
     .replace(/ة/g, "ه")
@@ -503,7 +503,6 @@ function madarNormalize(text) {
 
 async function madarSearch() {
   const query = madarNormalize(madarSearchInput.value);
-
   madarSearchResults.replaceChildren();
 
   if (!query) {
@@ -525,14 +524,32 @@ async function madarSearch() {
     const doc = parser.parseFromString(html, "text/html");
     const articles = doc.querySelectorAll("main article");
 
-    const matches = Array.from(articles).filter(article => {
-      const content = madarNormalize(
+    const matches = Array.from(articles).map(article => {
+      const paragraphs = Array.from(article.querySelectorAll("p"));
+
+      const matchingParagraph = paragraphs.find(p =>
+        madarNormalize(p.textContent).includes(query)
+      );
+
+      const fullText = madarNormalize(
         article.innerText || article.textContent
       );
-      return content.includes(query);
-    });
+
+      if (!fullText.includes(query)) return null;
+
+      return {
+        article: article,
+        paragraph: matchingParagraph
+          ? matchingParagraph.textContent.trim()
+          : "تم العثور على العبارة داخل هذا المقال."
+      };
+    }).filter(Boolean);
 
     madarSearchResults.replaceChildren();
+
+    const heading = document.createElement("h3");
+    heading.textContent = "نتائج البحث: " + matches.length;
+    madarSearchResults.appendChild(heading);
 
     if (matches.length === 0) {
       madarSearchResults.textContent =
@@ -540,22 +557,27 @@ async function madarSearch() {
       return;
     }
 
-    const heading = document.createElement("h3");
-    heading.textContent = "نتائج البحث: " + matches.length;
-    madarSearchResults.appendChild(heading);
+    matches.forEach(result => {
+      const card = document.createElement("div");
+      card.style.cssText =
+        "background:white;padding:15px;margin:12px 0;border-radius:10px";
 
-    matches.forEach(article => {
-      const title = article.querySelector("h2");
+      const title = result.article.querySelector("h2");
       const link = document.createElement("a");
 
-      link.href = "articles.html#" + article.id;
+      link.href = "articles.html#" + result.article.id;
       link.textContent = "📖 " +
         (title ? title.textContent : "اقرأ المقال");
-
       link.style.cssText =
-        "display:block;background:white;padding:13px;margin:10px 0;border-radius:9px;color:#1761a8;text-decoration:none;font-weight:bold";
+        "display:block;color:#1761a8;text-decoration:none;font-weight:bold;margin-bottom:8px";
 
-      madarSearchResults.appendChild(link);
+      const excerpt = document.createElement("p");
+      excerpt.textContent = result.paragraph;
+      excerpt.style.cssText =
+        "color:#526176;font-size:14px;margin:0;line-height:1.8";
+
+      card.append(link, excerpt);
+      madarSearchResults.appendChild(card);
     });
 
   } catch (error) {
@@ -567,11 +589,12 @@ async function madarSearch() {
 madarSearchButton.addEventListener("click", madarSearch);
 
 madarSearchInput.addEventListener("keydown", function(event) {
-  if (event.key === "Enter") {
-    madarSearch();
-  }
+  if (event.key === "Enter") madarSearch();
 });
 </script>
+
+    madarSearchResults.textContent =
+      
 
 <!-- نظام إشعارات MADAR -->
 <section id="madar-notifications" dir="rtl"
