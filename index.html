@@ -462,22 +462,83 @@ document.addEventListener("DOMContentLoaded", madarShow);
 
 </script>
 
+
 <!-- محرك البحث MADAR -->
 <section id="madar-search" dir="rtl" style="max-width:650px;margin:30px auto;padding:25px;background:#f4f7fc;border-radius:18px;text-align:center;font-family:Arial">
+
   <h2 style="color:#24344d">🔍 محرك البحث MADAR</h2>
-  <p>ابحث عما تريد داخل مدار</p>
+  <p>ابحث في مقالات مدار ومعارفها</p>
 
   <input id="madar-search-input" type="search"
-    placeholder="اكتب كلمة البحث هنا..."
+    placeholder="اكتب عنوان المقال أو كلمة البحث..."
     style="width:90%;padding:14px;border:1px solid #ccc;border-radius:10px;font-size:16px">
 
-  <button onclick="madarSearch()"
+  <button type="button" onclick="madarSearch()"
     style="background:#24344d;color:white;padding:13px 25px;border:0;border-radius:9px;margin:12px;cursor:pointer">
     بحث
   </button>
 
   <div id="madar-search-results" style="text-align:right;margin-top:15px"></div>
 </section>
+
+<script>
+const madarArticles = [
+  {
+    title: "قوة المعرفة في بناء الإنسان",
+    keywords: "المعرفة العلم الوعي الإنسان التعلم القراءة",
+    url: "articles.html#article1"
+  },
+  {
+    title: "القراءة بوابة الوعي والثقافة",
+    keywords: "القراءة الكتب الثقافة العقل المطالعة الوعي",
+    url: "articles.html#article2"
+  },
+  {
+    title: "الإبداع وصناعة المستقبل",
+    keywords: "الإبداع الابتكار المستقبل الأفكار الشباب الخيال",
+    url: "articles.html#article3"
+  },
+  {
+    title: "هل الذكاء الاصطناعي يساعد الإنسان على تشكيل العالم؟",
+    keywords: "الذكاء الاصطناعي التكنولوجيا التقنية المستقبل الإنسان",
+    url: "articles.html#article4"
+  }
+];
+
+function madarSearch() {
+  const query = document.getElementById("madar-search-input").value.trim().toLowerCase();
+  const results = document.getElementById("madar-search-results");
+
+  if (!query) {
+    results.textContent = "اكتب كلمة للبحث أولاً.";
+    return;
+  }
+
+  const matches = madarArticles.filter(article =>
+    (article.title + " " + article.keywords).toLowerCase().includes(query)
+  );
+
+  if (matches.length > 0) {
+    results.innerHTML = "<h3>نتائج البحث:</h3>";
+
+    matches.forEach(article => {
+      const link = document.createElement("a");
+      link.href = article.url;
+      link.textContent = "📖 " + article.title;
+      link.style.cssText = "display:block;background:white;padding:13px;margin:10px 0;border-radius:9px;color:#1761a8;text-decoration:none;font-weight:bold";
+
+      results.appendChild(link);
+    });
+  } else {
+    results.textContent = "عذراً، لا توجد مقالات تطابق بحثك.";
+  }
+}
+
+document.getElementById("madar-search-input").addEventListener("keydown", function(event) {
+  if (event.key === "Enter") madarSearch();
+});
+</script>
+
 
 <script>
 function madarSearch() {
