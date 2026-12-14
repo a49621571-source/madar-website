@@ -571,8 +571,32 @@ async function madarSearch() {
       link.style.cssText =
         "display:block;color:#1761a8;text-decoration:none;font-weight:bold;margin-bottom:8px";
 
-      const excerpt = document.createElement("p");
-      excerpt.textContent = result.paragraph;
+      
+const excerpt = document.createElement("p");
+excerpt.style.cssText =
+  "color:#526176;font-size:14px;margin:0;line-height:1.8";
+
+const displayQuery = madarSearchInput.value.trim();
+const escapedQuery = displayQuery.replace(
+  /[.*+?^${}()|[\]\\]/g, "\\$&"
+);
+
+const parts = result.paragraph.split(
+  new RegExp("(" + escapedQuery + ")", "gi")
+);
+
+parts.forEach(part => {
+  if (part.toLowerCase() === displayQuery.toLowerCase()) {
+    const highlight = document.createElement("mark");
+    highlight.textContent = part;
+    highlight.style.cssText =
+      "background:#ffe08a;color:#24344d;padding:2px 4px;border-radius:4px";
+    excerpt.appendChild(highlight);
+  } else {
+    excerpt.appendChild(document.createTextNode(part));
+  }
+});
+
       excerpt.style.cssText =
         "color:#526176;font-size:14px;margin:0;line-height:1.8";
 
