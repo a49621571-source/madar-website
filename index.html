@@ -466,17 +466,18 @@ document.addEventListener("DOMContentLoaded", madarShow);
 </script>
 
 
+
 <!-- محرك البحث MADAR -->
 <section id="madar-search" dir="rtl" style="max-width:650px;margin:30px auto;padding:25px;background:#f4f7fc;border-radius:18px;text-align:center;font-family:Arial">
 
   <h2 style="color:#24344d">🔍 محرك البحث MADAR</h2>
-  <p>ابحث في مقالات مدار ومعارفها</p>
+  <p>ابحث داخل النصوص الكاملة لمقالات مدار</p>
 
   <input id="madar-search-input" type="search"
-    placeholder="اكتب عنوان المقال أو كلمة البحث..."
+    placeholder="اكتب كلمة أو عبارة للبحث..."
     style="width:90%;padding:14px;border:1px solid #ccc;border-radius:10px;font-size:16px">
 
-  <button type="button" onclick="madarSearch()"
+  <button type="button" id="madar-search-button"
     style="background:#24344d;color:white;padding:13px 25px;border:0;border-radius:9px;margin:12px;cursor:pointer">
     بحث
   </button>
@@ -485,97 +486,90 @@ document.addEventListener("DOMContentLoaded", madarShow);
 </section>
 
 <script>
+const madarSearchInput = document.getElementById("madar-search-input");
+const madarSearchButton = document.getElementById("madar-search-button");
+const madarSearchResults = document.getElementById("madar-search-results");
 
-const madarArticles = [
-  {
-    title: "قوة المعرفة في بناء الإنسان",
-    keywords: "المعرفة العلم الوعي الإنسان التعلم القراءة",
-    url: "articles.html#article1"
-  },
-  {
-    title: "القراءة بوابة الوعي والثقافة",
-    keywords: "القراءة الكتب الثقافة العقل المطالعة الوعي",
-    url: "articles.html#article2"
-  },
-  {
-    title: "الإبداع وصناعة المستقبل",
-    keywords: "الإبداع الابتكار المستقبل الأفكار الشباب الخيال",
-    url: "articles.html#article3"
-  },
-  {
-    title: "هل الذكاء الاصطناعي يساعد الإنسان على تشكيل العالم؟",
-    keywords: "الذكاء الاصطناعي التكنولوجيا التقنية المستقبل الإنسان",
-    url: "articles.html#article4"
-  }
-];
+function madarNormalize(text) {
+  return text
+    .toLowerCase()
+    .replace(/[أإآ]/g, "ا")
+    .replace(/ى/g, "ي")
+    .replace(/ة/g, "ه")
+    .replace(/[\u064B-\u065F\u0670]/g, "")
+    .replace(/ـ/g, "")
+    .trim();
+}
 
-function madarSearch() {
-  const query = document.getElementById("madar-search-input").value.trim().toLowerCase();
-  const results = document.getElementById("madar-search-results");
+async function madarSearch() {
+  const query = madarNormalize(madarSearchInput.value);
+
+  madarSearchResults.replaceChildren();
 
   if (!query) {
-    results.textContent = "اكتب كلمة للبحث أولاً.";
+    madarSearchResults.textContent = "اكتب كلمة أو عبارة للبحث أولاً.";
     return;
   }
 
-  const matches = madarArticles.filter(article =>
-    (article.title + " " + article.keywords).toLowerCase().includes(query)
-  );
+  madarSearchResults.textContent = "جارٍ البحث داخل مقالات مدار...";
 
-  if (matches.length > 0) {
-    results.innerHTML = "<h3>نتائج البحث:</h3>";
+  try {
+    const response = await fetch("articles.html");
+
+    if (!response.ok) {
+      throw new Error("تعذر تحميل المقالات");
+    }
+
+    const html = await response.text();
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(html, "text/html");
+    const articles = doc.querySelectorAll("main article");
+
+    const matches = Array.from(articles).filter(article => {
+      const content = madarNormalize(
+        article.innerText || article.textContent
+      );
+      return content.includes(query);
+    });
+
+    madarSearchResults.replaceChildren();
+
+    if (matches.length === 0) {
+      madarSearchResults.textContent =
+        "عذراً، لم نجد العبارة التي تبحث عنها داخل المقالات.";
+      return;
+    }
+
+    const heading = document.createElement("h3");
+    heading.textContent = "نتائج البحث: " + matches.length;
+    madarSearchResults.appendChild(heading);
 
     matches.forEach(article => {
+      const title = article.querySelector("h2");
       const link = document.createElement("a");
-      link.href = article.url;
-      link.textContent = "📖 " + article.title;
-      link.style.cssText = "display:block;background:white;padding:13px;margin:10px 0;border-radius:9px;color:#1761a8;text-decoration:none;font-weight:bold";
 
-      results.appendChild(link);
+      link.href = "articles.html#" + article.id;
+      link.textContent = "📖 " +
+        (title ? title.textContent : "اقرأ المقال");
+
+      link.style.cssText =
+        "display:block;background:white;padding:13px;margin:10px 0;border-radius:9px;color:#1761a8;text-decoration:none;font-weight:bold";
+
+      madarSearchResults.appendChild(link);
     });
-  } else {
-    results.textContent = "عذراً، لا توجد مقالات تطابق بحثك.";
+
+  } catch (error) {
+    madarSearchResults.textContent =
+      "تعذر الوصول إلى المقالات. حاول مرة أخرى.";
   }
 }
 
-document.getElementById("madar-search-input").addEventListener("keydown", function(event) {
-  if (event.key === "Enter") madarSearch();
-});
-</script>
+madarSearchButton.addEventListener("click", madarSearch);
 
-
-<script>
-function madarSearch() {
-function madarSearch() {
-  const query = document.getElementById("madar-search-input").value.trim();
-  const results = document.getElementById("madar-search-results");
-
-  if (!query) {
-    results.textContent = "اكتب كلمة للبحث أولاً.";
-    return;
+madarSearchInput.addEventListener("keydown", function(event) {
+  if (event.key === "Enter") {
+    madarSearch();
   }
-
-  const words = [
-    "مدار",
-    "MADAR",
-    "منصة مدار",
-    "أهلاً بك في مدار"
-  ];
-
-  const matches = words.filter(word =>
-    word.toLowerCase().includes(query.toLowerCase())
-  );
-
-  if (matches.length) {
-    results.innerHTML = "<h3>نتائج البحث:</h3>" +
-      matches.map(word => "<p>📌 " + word + "</p>").join("");
-  } else {
-    results.textContent = "لا توجد نتائج مطابقة حالياً.";
-  }
-}
-
-document.getElementById("madar-search-input").addEventListener("keydown", function(event) {
-  if (event.key === "Enter") madarSearch();
 });
 </script>
 
