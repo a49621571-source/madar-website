@@ -573,26 +573,9 @@ async function madarSearch() {
 
       
 const excerpt = document.createElement("p");
-      const displayQuery = madarSearchInput.value.trim();
-const normalizedParagraph = madarNormalize(result.paragraph);
-const index = normalizedParagraph.indexOf(query);
+      const excerpt = document.createElement("p");
 
-if (index !== -1) {
-  const before = result.paragraph.slice(0, index);
-  const match = result.paragraph.slice(index, index + displayQuery.length);
-  const after = result.paragraph.slice(index + displayQuery.length);
-
-  excerpt.appendChild(document.createTextNode(before));
-
-  const highlight = document.createElement("mark");
-  highlight.textContent = match;
-  highlight.style.cssText =
-    "background:#ffeb3b;color:#24344d;padding:2px 5px;border-radius:4px";
-
-  excerpt.appendChild(highlight);
-  excerpt.appendChild(document.createTextNode(after));
-}
-excerpt.style.cssText =للل
+excerpt.style.cssText =
   "color:#526176;font-size:14px;margin:0;line-height:1.8";
 
 const displayQuery = madarSearchInput.value.trim();
@@ -600,20 +583,29 @@ const escapedQuery = displayQuery.replace(
   /[.*+?^${}()|[\]\\]/g, "\\$&"
 );
 
+const regex = new RegExp(escapedQuery, "gi");
+let lastIndex = 0;
+let match;
 
-  if (part.toLowerCase() === displayQuery.toLowerCase()) {
-    const highlight = document.createElement("mark");
-    highlight.textContent = part;
-    highlight.style.cssText =
-      "background:#ffe08a;color:#24344d;padding:2px 4px;border-radius:4px";
-    excerpt.appendChild(highlight);
-  } else {
-    excerpt.appendChild(document.createTextNode(part));
-  }
-});
+while ((match = regex.exec(result.paragraph)) !== null) {
+  excerpt.appendChild(
+    document.createTextNode(
+      result.paragraph.slice(lastIndex, match.index)
+    )
+  );
 
-      excerpt.style.cssText =
-        "color:#526176;font-size:14px;margin:0;line-height:1.8";
+  const highlight = document.createElement("mark");
+  highlight.textContent = match[0];
+  highlight.style.cssText =
+    "background:#ffeb3b;color:#24344d;padding:2px 5px;border-radius:4px";
+
+  excerpt.appendChild(highlight);
+  lastIndex = regex.lastIndex;
+}
+
+excerpt.appendChild(
+  document.createTextNode(result.paragraph.slice(lastIndex))
+);
 
       card.append(link, excerpt);
       madarSearchResults.appendChild(card);
